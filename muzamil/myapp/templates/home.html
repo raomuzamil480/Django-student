@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 900px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f1f5f9;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        li:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .student-info {
+            color: #334155;
+            font-size: 16px;
+        }
+
+        .actions a {
+            text-decoration: none;
+            padding: 6px 12px;
+            margin-left: 6px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .update {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .update:hover {
+            background-color: #2563eb;
+        }
+
+        .delete {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        .delete:hover {
+            background-color: #dc2626;
+        }
+
+        .add-btn {
+            display: block;
+            width: fit-content;
+            margin: 25px auto 0;
+            background-color: #10b981;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+
+        .add-btn:hover {
+            background-color: #059669;
+        }
+
+        .empty {
+            text-align: center;
+            color: #64748b;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Student List</h1>
+
+        <ul>
+            {% for student in students %}
+                <li>
+                    <span class="student-info">
+                        {{ student.name }} | {{ student.branch }} | Age: {{ student.age }}
+                    </span>
+
+                    <span class="actions">
+                        <a href="{% url 'update' student.id %}" class="update">Update</a>
+                        <a href="{% url 'delete' student.id %}" class="delete">Delete</a>
+                    </span>
+                </li>
+            {% empty %}
+                <li class="empty">No students found</li>
+            {% endfor %}
+        </ul>
+
+        <a href="{% url 'post' %}" class="add-btn">+ Add Student</a>
+    </div>
+
+</body>
+</html>

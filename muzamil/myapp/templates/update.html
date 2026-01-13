@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Student</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5f5;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            background-color: #10b981;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #059669;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #3b82f6;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Update Student</h1>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" value="{{ student.name }}" required>
+
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" value="{{ student.age }}" required>
+
+            <label for="branch">Branch</label>
+            <select id="branch" name="branch" required>
+                <option value="CSE" {% if student.branch == "CSE" %}selected{% endif %}>CSE</option>
+                <option value="ECE" {% if student.branch == "ECE" %}selected{% endif %}>ECE</option>
+                <option value="MECH" {% if student.branch == "MECH" %}selected{% endif %}>MECH</option>
+                <option value="CIVIL" {% if student.branch == "CIVIL" %}selected{% endif %}>CIVIL</option>
+            </select>
+
+            <label for="enrollment_date">Enrollment Date</label>
+            <input type="date" id="enrollment_date" name="enrollment_date"
+                   value="{{ student.enrollment_date|date:'Y-m-d' }}" required>
+
+            <div class="checkbox">
+                <input type="checkbox" id="is_active" name="is_active"
+                       {% if student.is_active %}checked{% endif %}>
+                <label for="is_active">Is Active</label>
+            </div>
+
+            <button type="submit">Update</button>
+        </form>
+
+        <a href="{% url 'home' %}" class="back-link">← Back to Student List</a>
+    </div>
+
+</body>
+</html>
